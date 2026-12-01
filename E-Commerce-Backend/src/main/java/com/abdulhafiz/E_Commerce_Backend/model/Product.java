@@ -45,13 +45,13 @@ public class Product {
     private BigDecimal productPrice;
 
     @CreatedDate
-    @JsonFormat(shape =  JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
-    @Column(name = "Release_Date", updatable = false,  insertable = false /*columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP"*/)
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
+    @Column(name = "Release_Date", updatable = false,  insertable = false, columnDefinition = "DATE DEFAULT CURRENT_DATE")
     private LocalDate releaseDate;
 
     @LastModifiedDate
-    @JsonFormat(shape =  JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
-    @Column(name = "Updated_At", nullable = false /*columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP"*/)
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
+    @Column(name = "Updated_At" /*nullable = false*/, columnDefinition = "DATE DEFAULT CURRENT_DATE")
     private LocalDate updatedAt;
 
     @Column(name = "Availability")

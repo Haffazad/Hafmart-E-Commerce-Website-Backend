@@ -5,6 +5,7 @@ import com.abdulhafiz.E_Commerce_Backend.model.ProductImage;
 import com.abdulhafiz.E_Commerce_Backend.service.ProductService;
 import lombok.Data;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -26,9 +27,11 @@ public class ProductController {
     }
 
     @RequestMapping("/")
-    public String welcome(){
-        return "Welcome to HafMart E-commerce Website, We are Dedicated to Serve You Better..." +
+    public ResponseEntity<String> welcome(){
+        String greatings = "Welcome to Hafmart E-commerce Website, We are Dedicated to Serve You Better..." +
                 "\nThis Site is under Construction...";
+        return new ResponseEntity<>(greatings, HttpStatus.OK);
+
     }
 
     @GetMapping("/products")
@@ -57,5 +60,17 @@ public class ProductController {
         }catch(Exception e){
             return new ResponseEntity<>(e.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
         }
+    }
+
+    @GetMapping("/product/{productId}/image")
+    public ResponseEntity<byte[]> addProductImageById(@PathVariable int productId) {
+        Product product = service.getProductById(productId);
+        byte[] imageData = null;
+        if (product.getProductId() == productId) {
+            imageData = product.getProductImage().getImageData();
+        }
+        return ResponseEntity.ok()
+                .contentType(MediaType.valueOf(product.getProductImage().getImageType()))
+                .body(imageData);
     }
 }
