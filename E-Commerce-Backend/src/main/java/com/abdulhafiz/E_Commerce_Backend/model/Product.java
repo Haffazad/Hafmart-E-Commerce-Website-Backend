@@ -1,6 +1,7 @@
 package com.abdulhafiz.E_Commerce_Backend.model;
 
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -24,16 +25,16 @@ import java.time.LocalDate;
 @Cacheable
 @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
 @Data
-@NoArgsConstructor
+@NoArgsConstructor(onConstructor_ = @JsonCreator)
 @AllArgsConstructor
-@Component
+//@Component
 @Table(name = "Products_Table")
 public class Product {
 
     @Id
     @Column(name = "Product_Id")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int productId;
+    private Integer productId;
 
     @Column(name = "Product_Name")
     private String productName;
@@ -44,21 +45,21 @@ public class Product {
     @Column(name = "Product_Price", precision = 19, scale = 2)
     private BigDecimal productPrice;
 
-    @CreatedDate
+    //@CreatedDate
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
-    @Column(name = "Release_Date", updatable = false,  insertable = false, columnDefinition = "DATE DEFAULT CURRENT_DATE")
+    @Column(name = "Release_Date", updatable = true,  insertable = true/*, columnDefinition = "DATE DEFAULT CURRENT_DATE"*/)
     private LocalDate releaseDate;
 
-    @LastModifiedDate
+    //@LastModifiedDate
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
-    @Column(name = "Updated_At" /*nullable = false*/, columnDefinition = "DATE DEFAULT CURRENT_DATE")
+    @Column(name = "Updated_At"/*nullable = false*//*, columnDefinition = "DATE DEFAULT CURRENT_DATE"*/)
     private LocalDate updatedAt;
 
     @Column(name = "Availability")
     private boolean available;
 
     @Column(name = "Product_Quantity", check = @CheckConstraint(constraint = "Product_Quantity BETWEEN 1 AND 250"))
-    private int productQuantity;
+    private Integer productQuantity;
 
     @Embedded
     private ProductCategory productCategory;
