@@ -5,6 +5,8 @@ import com.abdulhafiz.E_Commerce_Backend.model.ProductImage;
 import com.abdulhafiz.E_Commerce_Backend.repository.ProductRepository;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -93,5 +95,9 @@ public class ProductService {
     @Transactional(readOnly = true)
     public List<Product> searchProductsByKeyword(String keyword) {
         return repository.searchProductByKeyword(keyword);
+    }
+
+    public Page<Product> productsByPages(Pageable pageable) {
+        return repository.findAll(pageable);
     }
 }

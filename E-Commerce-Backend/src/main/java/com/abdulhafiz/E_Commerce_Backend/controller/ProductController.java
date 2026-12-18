@@ -4,6 +4,10 @@ import com.abdulhafiz.E_Commerce_Backend.model.Product;
 import com.abdulhafiz.E_Commerce_Backend.model.ProductImage;
 import com.abdulhafiz.E_Commerce_Backend.service.ProductService;
 import lombok.Data;
+import org.apache.catalina.Service;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -124,8 +128,15 @@ public class ProductController {
     @GetMapping("/products/search")
     public ResponseEntity<List<Product>> searchProductsByKeyword(@RequestParam String keyword){
         System.out.println("searching with " + keyword);
-
         List<Product> products = service.searchProductsByKeyword(keyword);
         return new ResponseEntity<>(products, HttpStatus.FOUND);
+    }
+
+    @GetMapping("products/page")
+    public ResponseEntity<Page<Product>> productsByPages(@PageableDefault(page = 0, size = 2) Pageable  pageable ){
+
+        Page<Product> productPage = service.productsByPages(pageable);
+
+        return new ResponseEntity<>(productPage, HttpStatus.OK);
     }
 }
